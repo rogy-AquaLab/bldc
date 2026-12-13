@@ -40,11 +40,6 @@
 #define DCCAL_OFF()
 #define IS_DRV_FAULT()			(!palReadPad(GPIOB, 7))
 
-#define PHASE_FILTER_GPIO		GPIOC
-#define PHASE_FILTER_PIN		13
-#define PHASE_FILTER_ON()		palSetPad(PHASE_FILTER_GPIO, PHASE_FILTER_PIN)
-#define PHASE_FILTER_OFF()		palClearPad(PHASE_FILTER_GPIO, PHASE_FILTER_PIN)
-
 
 #define LED_GREEN_GPIO			GPIOB
 #define LED_GREEN_PIN			0
@@ -57,14 +52,13 @@
 
 /*
  * ADC Vector
- * hw_setup_hw_setup_adc_channelsをADC1->ADC2->ADC3→ADC1→の順で読む。
- * 参照のこと。
- * 0:	IN10	CURR1
- * 1:	IN11	CURR2
- * 2:	IN12	CURR3
- * 3:	IN0		SENS1
- * 4:	IN1		SENS2
- * 5:	IN2		SENS3
+ * hw_setup_adc_channelsを参照のこと。ADC1->ADC2->ADC3→ADC1→の順で読む。
+ * 0:	IN0		SENS1
+ * 1:	IN1		SENS2
+ * 2:	IN2		SENS3
+ * 3:	IN10	CURR1
+ * 4:	IN11	CURR2
+ * 5:	IN12	CURR3
  * 6:	IN5		ADC_EXT1
  * 7:	IN6		ADC_EXT2
  * 8:	IN3		TEMP_PCB
@@ -192,7 +186,7 @@
 // SPI pins
 #define HW_SPI_DEV				SPID1
 #define HW_SPI_GPIO_AF			GPIO_AF_SPI1
-#define HW_SPI_PORT_NSS			GPIOB
+#define HW_SPI_PORT_NSS			GPIOA
 #define HW_SPI_PIN_NSS		    4
 #define HW_SPI_PORT_SCK			GPIOA
 #define HW_SPI_PIN_SCK			5
@@ -261,5 +255,5 @@
 #define HW_LIM_DUTY_MAX			0.0, 0.99
 #define HW_LIM_TEMP_FET			-40.0, 110.0
 
-#endif /* HW_HW_ATD_CORE_H_ */
+#endif /* HW_ATD_CORE_H_ */
 
